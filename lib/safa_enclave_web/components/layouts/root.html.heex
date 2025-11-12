@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="[scrollbar-gutter:stable]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta :if={assigns[:meta_description]} name="description" content={@meta_description} />
+    <meta :if={assigns[:meta_keywords]} name="keywords" content={@meta_keywords} />
+    <meta name="author" content="Safa Enclave" />
+    <meta name="geo.region" content="PK-PB" />
+    <meta name="geo.placename" content="Lahore" />
+    <meta name="geo.position" content="31.5497;74.3436" />
+    <meta name="ICBM" content="31.5497, 74.3436" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Safa Enclave" />
+    <meta property="og:title" content={assigns[:page_title] || "Plot for Sale in Lahore | House for Sale | Safa Enclave - Best Prices"} />
+    <meta :if={assigns[:meta_description]} property="og:description" content={@meta_description} />
+    <meta property="og:url" content={assigns[:canonical_url] || "https://safaenclave.com"} />
+    <meta property="og:image" content={assigns[:og_image] || "https://safaenclave.com/images/image.png"} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ur_PK" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={assigns[:page_title] || "Plot for Sale in Lahore | Safa Enclave"} />
+    <meta :if={assigns[:meta_description]} name="twitter:description" content={@meta_description} />
+    <meta name="twitter:image" content={assigns[:og_image] || "https://safaenclave.com/images/image.png"} />
+    
+    <!-- Canonical URL -->
+    <link :if={assigns[:canonical_url]} rel="canonical" href={@canonical_url} />
+    
+    <!-- Alternate Languages -->
+    <link rel="alternate" hreflang="en" href={assigns[:canonical_url] || "https://safaenclave.com"} />
+    
+    <.live_title default="Plot for Sale in Lahore | House for Sale | Safa Enclave - Best Prices" suffix="">
+      {assigns[:page_title]}
+    </.live_title>
+    
+    <!-- JSON-LD Structured Data -->
+    <script :if={assigns[:schema_json]} type="application/ld+json">
+      {raw(@schema_json)}
+    </script>
+    
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
+    </script>
+  </head>
+  <body class="bg-gradient-to-b from-white to-zinc-50 text-zinc-900 antialiased">
+    {@inner_content}
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <!-- SEO Header -->
+  <header class="mb-12">
+    <h1 class="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">Plot for Sale in Batapur</h1>
+    <p class="mt-4 text-lg leading-7 text-zinc-600">Find plots for sale in Batapur, Lahore at Safa Enclave. Affordable residential plots near Batapur. 2-10 marla plots available with flexible payment plans. Best location near Batapur with excellent connectivity.</p>
+  </header>
+
+  <!-- SEO Content Section -->
+  <section class="mb-12 rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+    <h2 class="text-2xl font-bold text-zinc-900 mb-4">Plots for Sale in Batapur, Lahore</h2>
+    <div class="prose prose-zinc max-w-none">
+      <p class="text-base leading-7 text-zinc-700 mb-4">
+        Looking for <strong>plots for sale in Batapur</strong>? Safa Enclave offers premium <strong>residential plots in Batapur</strong> at affordable prices. Our <strong>plots in Batapur Lahore</strong> are located in prime locations with easy access to main roads and essential amenities.
+      </p>
+      <p class="text-base leading-7 text-zinc-700 mb-4">
+        We offer <strong>affordable plots in Batapur</strong> starting from just PKR 900,000. Whether you're looking for a <strong>plot for sale near Batapur</strong> or within Batapur area, Safa Enclave has the perfect option for you. All our <strong>Batapur plots</strong> come with complete legal documentation and flexible payment plans.
+      </p>
+      <p class="text-base leading-7 text-zinc-700">
+        Our <strong>plots for sale in Batapur</strong> are perfect for families looking to build their dream home in this rapidly developing area. With 3-year easy installment plans, owning a plot in Batapur has never been easier. Contact us today!
+      </p>
+    </div>
+  </section>
+
+  <!-- Location Benefits -->
+  <section class="mb-12 rounded-2xl bg-gradient-to-br from-brand/10 to-orange-50 p-8">
+    <h2 class="text-2xl font-bold text-zinc-900 mb-4">Why Choose Plots in Batapur?</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-lg bg-white p-4 shadow-sm">
+        <h3 class="font-semibold text-zinc-900 mb-2">Prime Location</h3>
+        <p class="text-sm text-zinc-600">Excellent connectivity to main Lahore city</p>
+      </div>
+      <div class="rounded-lg bg-white p-4 shadow-sm">
+        <h3 class="font-semibold text-zinc-900 mb-2">Affordable Prices</h3>
+        <p class="text-sm text-zinc-600">Best rates in Batapur area</p>
+      </div>
+      <div class="rounded-lg bg-white p-4 shadow-sm">
+        <h3 class="font-semibold text-zinc-900 mb-2">Easy Installments</h3>
+        <p class="text-sm text-zinc-600">Flexible 3-year payment plans</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Available Plots -->
+  <section class="mb-8">
+    <h2 class="text-3xl font-bold text-zinc-900 mb-6">Available Plots in Batapur</h2>
+    <div :if={@plots != []} class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div :for={plot <- @plots} class="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all hover:shadow-xl hover:shadow-brand/10">
+        <div class="p-6">
+          <div class="mb-4 flex items-start justify-between">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10">
+              <svg class="h-6 w-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+            </div>
+            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">Available</span>
+          </div>
+          <h3 class="text-xl font-bold text-zinc-900 group-hover:text-brand transition-colors">{plot.title}</h3>
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center gap-2 text-sm text-zinc-600">
+              <svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>{plot.location}</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-zinc-600">
+              <svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+              <span>{plot.size_marla} Marla</span>
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-zinc-900">PKR {Integer.to_string(plot.price_pkr) |> String.replace(~r/\B(?=(\d{3})+(?!\d))/, ",")}</span>
+            <span class="text-sm text-zinc-500">({Float.round(plot.price_pkr / 100_000.0, 2)} lacs)</span>
+          </div>
+          <a href={~p"/plots/#{plot.slug}"} class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all hover:scale-105 hover:shadow-xl hover:shadow-brand/30">
+            View Details
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Plan Section -->
+  <section class="mb-12 rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg">
+    <h2 class="text-3xl font-bold text-zinc-900 mb-6">3 Years Easy Installment Plan</h2>
+    <p class="text-lg text-zinc-600 mb-6">PKR 450,000 Per Marla - Flexible payment options available</p>
+    
+    <div class="overflow-x-auto rounded-xl border border-zinc-200">
+      <table class="w-full divide-y divide-zinc-200">
+        <thead class="bg-gradient-to-r from-brand/10 to-brand/5">
+          <tr>
+            <th class="px-4 py-4 text-left text-sm font-bold text-zinc-900">Plot Size</th>
+            <th class="px-4 py-4 text-center text-sm font-bold text-zinc-900">Booking<br/>10%</th>
+            <th class="px-4 py-4 text-center text-sm font-bold text-zinc-900">Confirmation<br/>15%</th>
+            <th class="px-4 py-4 text-center text-sm font-bold text-zinc-900">Monthly<br/>PKR</th>
+            <th class="px-4 py-4 text-center text-sm font-bold text-zinc-900">Half Yearly<br/>PKR</th>
+            <th class="px-4 py-4 text-right text-sm font-bold text-zinc-900">Total Price</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-100 bg-white">
+          <tr class="hover:bg-zinc-50 transition-colors">
+            <td class="px-4 py-4 text-sm font-semibold text-zinc-900">3 Marla</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">135,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">202,500</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">15,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">75,000</td>
+            <td class="px-4 py-4 text-sm text-right font-bold text-zinc-900">1,350,000</td>
+          </tr>
+          <tr class="hover:bg-zinc-50 transition-colors">
+            <td class="px-4 py-4 text-sm font-semibold text-zinc-900">4 Marla</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">180,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">270,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">20,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">100,000</td>
+            <td class="px-4 py-4 text-sm text-right font-bold text-zinc-900">1,800,000</td>
+          </tr>
+          <tr class="hover:bg-zinc-50 transition-colors">
+            <td class="px-4 py-4 text-sm font-semibold text-zinc-900">5 Marla</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">225,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">337,500</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">25,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">125,000</td>
+            <td class="px-4 py-4 text-sm text-right font-bold text-zinc-900">2,250,000</td>
+          </tr>
+          <tr class="hover:bg-zinc-50 transition-colors">
+            <td class="px-4 py-4 text-sm font-semibold text-zinc-900">6 Marla</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">270,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">405,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">30,000</td>
+            <td class="px-4 py-4 text-sm text-center text-zinc-700">150,000</td>
+            <td class="px-4 py-4 text-sm text-right font-bold text-zinc-900">2,700,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="mb-12 rounded-2xl border border-zinc-200 bg-gradient-to-br from-white via-zinc-50 to-white p-8 shadow-lg">
+    <h2 class="text-3xl font-bold text-zinc-900 mb-6">Contact Us</h2>
+    <div class="grid gap-8 sm:grid-cols-2">
+      <div class="space-y-4">
+        <h3 class="text-xl font-semibold text-zinc-900">Get in Touch</h3>
+        <p class="text-base text-zinc-600">Ready to buy your plot? Contact us today for more information or to schedule a site visit.</p>
+        <div class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-zinc-200">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand/10">
+            <svg class="h-6 w-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-zinc-600">Hotline</p>
+            <div class="flex flex-col gap-2 sm:flex-row sm:gap-4">
+              <a href="tel:+923407670899" class="text-lg font-bold text-zinc-900 hover:text-brand transition-colors">+92 340 767 0899</a>
+              <a href="tel:+923053777224" class="text-lg font-bold text-zinc-900 hover:text-brand transition-colors">+92 305 377 7224</a>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2 text-sm text-zinc-600">
+          <p><strong class="text-zinc-900">Location:</strong> Main Bhaseen Road, Near Bhaseen Bridge, Batapur, Lahore</p>
+          <p><strong class="text-zinc-900">Address:</strong> JFFV+V66, Wahgrian Lahore</p>
+          <p><strong class="text-zinc-900">Distance:</strong> 10 meters from Al Qaim Arabian Stud Farm</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-zinc-200">
+        <h3 class="text-lg font-semibold text-zinc-900 mb-4">Request a Callback</h3>
+        <a href="/#contact" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all hover:scale-105 hover:shadow-xl hover:shadow-brand/30">
+          Fill Contact Form
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="rounded-2xl bg-gradient-to-r from-brand to-orange-600 p-8 text-center">
+    <h2 class="text-2xl font-bold text-white mb-4">Book Your Plot in Batapur Today!</h2>
+    <p class="text-white/90 mb-6">Contact us to learn more about our plots for sale in Batapur and flexible payment plans.</p>
+    <a href="/#contact" class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-brand shadow-lg transition-all hover:scale-105 hover:shadow-xl">
+      Contact Us Now
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+      </svg>
+    </a>
+  </section>
+</div>
+
